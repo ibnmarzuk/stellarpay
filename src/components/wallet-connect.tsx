@@ -6,8 +6,8 @@ import {
   Asset,
   BASE_FEE,
   Networks,
+  Horizon,
   Operation,
-  Server,
   StrKey,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
@@ -48,7 +48,7 @@ type WalletState = {
   network: string;
 };
 
-const server = new Server(STELLAR_CONFIG.horizonUrl);
+const server = new Horizon.Server(STELLAR_CONFIG.horizonUrl);
 
 export function WalletConnect({ onBalanceChange, onActivityChange, onAccountChange, initialRecipient = "", initialAmount = "", showRequestForm = true }: WalletConnectProps) {
   const [wallet, setWallet] = useState<WalletState | null>(null);
@@ -69,7 +69,11 @@ export function WalletConnect({ onBalanceChange, onActivityChange, onAccountChan
         .limit(20)
         .call();
       const records = response.records
-        .filter((record) => record.type === "payment" && record.asset_type === "native")
+        .filter(
+          (record): record is Horizon.ServerApi.PaymentOperationRecord =>
+            record.type === "payment" &&
+            (record as Horizon.ServerApi.PaymentOperationRecord).asset_type === "native",
+        )
         .map((record) => ({
           id: record.id,
           amount: record.amount,
@@ -209,7 +213,7 @@ export function WalletConnect({ onBalanceChange, onActivityChange, onAccountChan
         .build();
 
       const signed = await signTransaction(transaction.toXDR(), {
-        network: "TESTNET",
+        networkPassphrase: STELLAR_CONFIG.networkPassphrase,
         address: wallet.address,
       });
       if (signed.error || !signed.signedTxXdr) {

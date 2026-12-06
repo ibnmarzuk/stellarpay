@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Check, CheckCircle2, Copy, ExternalLink, ShieldCheck, XCircle } from "lucide-react";
 
@@ -83,7 +84,7 @@ export default function ReceiptPage() {
   return (
     <main className="min-h-screen bg-[#080b11] px-5 py-8 text-[#f6f8fc] sm:px-8 sm:py-12">
       <div className="mx-auto max-w-[640px]">
-        <a href="/" className="inline-flex items-center gap-2 text-[11px] text-slate-400 transition hover:text-white"><ArrowLeft size={14} /> Back to StellarPay</a>
+        <Link href="/" className="inline-flex items-center gap-2 text-[11px] text-slate-400 transition hover:text-white"><ArrowLeft size={14} /> Back to StellarPay</Link>
         <div className="mt-8 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-[13px] bg-[#635bff] text-white"><ShieldCheck size={19} /></span><div><p className="text-[16px] font-semibold tracking-[-0.04em]">StellarPay</p><p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">Payment receipt</p></div></div>
 
         <section className="mt-8 overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#111722]">
@@ -106,7 +107,7 @@ export default function ReceiptPage() {
               {operations.length > 0 && <div className="border-t border-white/[0.07] pt-5"><p className="text-[9px] font-medium uppercase tracking-[0.12em] text-slate-500">Transaction operations</p><div className="mt-3 space-y-3">{operations.map((operation, index) => <div key={index} className="rounded-lg border border-white/[0.07] bg-[#0b1019] p-3"><div className="flex items-center justify-between gap-3"><p className="text-[10px] font-medium capitalize text-slate-200">{operation.type.replaceAll("_", " ")}</p>{operation.asset_type === "native" && operation.amount && <p className="text-[10px] font-semibold text-slate-100">{operation.amount} XLM</p>}</div>{operation.from && <p className="mt-2 break-all text-[9px] text-slate-500">From: {shorten(operation.from)}</p>}{operation.to && <p className="mt-1 break-all text-[9px] text-slate-500">To: {shorten(operation.to)}</p>}</div>)}</div></div>}
               {transaction.memo && <div className="border-t border-white/[0.07] pt-5"><p className="text-[9px] uppercase tracking-[0.12em] text-slate-500">Memo ({transaction.memo_type ?? "text"})</p><p className="mt-2 break-all text-[11px] text-slate-200">{transaction.memo}</p></div>}
             </div>
-            <div className="flex flex-wrap gap-2 border-t border-white/[0.07] p-5"><a href={`${EXPLORER}/tx/${hash}`} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#635bff] px-4 py-3 text-[10px] font-semibold text-white transition hover:bg-[#7770ff]">View on Stellar Expert <ExternalLink size={12} /></a><a href="/" className="inline-flex items-center justify-center rounded-lg border border-white/10 px-4 py-3 text-[10px] font-medium text-slate-300 hover:bg-white/[0.05]">Dashboard</a></div>
+            <div className="flex flex-wrap gap-2 border-t border-white/[0.07] p-5"><a href={`${EXPLORER}/tx/${hash}`} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#635bff] px-4 py-3 text-[10px] font-semibold text-white transition hover:bg-[#7770ff]">View on Stellar Expert <ExternalLink size={12} /></a><Link href="/" className="inline-flex items-center justify-center rounded-lg border border-white/10 px-4 py-3 text-[10px] font-medium text-slate-300 hover:bg-white/[0.05]">Dashboard</Link></div>
           </>}
         </section>
         <p className="mt-5 text-center text-[9px] text-slate-600">Stellar Testnet · Test assets have no real-world monetary value</p>
